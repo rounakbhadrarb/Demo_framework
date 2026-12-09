@@ -51,4 +51,4 @@ docs/design/                    API design documents (RAG corpus for the agent)
 Stories can also be raised as GitHub issues in this repository with the `automated-test`
 label and an *Acceptance Criteria* list in the body.
 
-Reset after a demo run: `git clean -fdq && git checkout -q .`
+Reset after a demo run: `git checkout -q . && git clean -fdq && git clean -fqX -- '*.bak'`

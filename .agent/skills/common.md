@@ -4,7 +4,9 @@
 Java 17 · Cucumber-JVM 7 (JUnit 5 platform) · REST Assured 5 · AssertJ · PicoContainer.
 
 ## Step definition rules
-- Use **Cucumber expressions** (`{int}`, `{string}`, `{word}`), not regular expressions.
+- Use **Cucumber expressions** (`{int}`, `{double}`, `{string}`, `{word}`), not regular expressions.
+  Note that `{double}` also matches whole numbers, so never add a `{double}` step next to an
+  `{int}` step with the same wording.
 - Annotations come from `io.cucumber.java.en.*` (`@Given`, `@When`, `@Then`).
 - Each StepDef class receives the shared `TestContext` through its constructor:
   ```java
@@ -21,7 +23,8 @@ Java 17 · Cucumber-JVM 7 (JUnit 5 platform) · REST Assured 5 · AssertJ · Pic
 - `the response status code should be {int}`
 - `the response message should be {string}`
 - `the response field {string} should be {string}`
-- `the response field {string} should be {int}`
+- `the response field {string} should be {double}` (any number: `195`, `29.99`)
+- `the response field {string} should be true` / `... should be false`
 - `the response field {string} should not be empty`
 - `the response list {string} should contain {int} items`
 
