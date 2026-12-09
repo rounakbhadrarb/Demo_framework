@@ -20,7 +20,7 @@ PicoContainer for dependency injection.
 ./gradlew test -DbaseUrl=https://dummyjson.com   # override the base URL
 ```
 
-Reports: `build/reports/cucumber/report.html` (also JSON) and `build/test-results/test/`.
+Reports: `build/reports/cucumber/cucumber.html` (also JSON) and `build/test-results/test/`.
 DummyJSON simulates writes (POST/PUT/DELETE) and does not persist them.
 
 ## Layout
