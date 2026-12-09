@@ -33,7 +33,8 @@ src/test/java/com/demo/framework/
 src/test/resources/
   features/<module>/*.feature   products, carts, auth
   framework.properties          baseUrl, timeout
-docs/design/                    API design documents (RAG corpus for the agent)
+docs/design/                    23 design documents: module APIs, detailed contracts, ADRs,
+                                NFRs, glossary, testing strategy (RAG corpus for the agent)
 .agent/skills/                  per-module skill files read by the agent
 .agent/stories.json             demo user stories (local tracker)
 ```
@@ -47,6 +48,15 @@ docs/design/                    API design documents (RAG corpus for the agent)
 | STORY-102 | products — update and delete | append |
 | STORY-103 | auth — refresh token | append |
 | STORY-104 | users — customer look-up | create new feature + StepDef |
+| STORY-105 | products — sorting, field selection, paging | append |
+| STORY-106 | products — product detail (SKU, MOQ, policies, reviews) | append |
+| STORY-107 | carts — create and replace cart lines | append |
+| STORY-108 | users — nested collections and filters | append |
+| STORY-109 | auth — protected `/auth/...` resources | append |
+| STORY-110 | users — register, correct and close accounts | append |
+
+STORY-105…110 were written for the agent's evaluation: their acceptance criteria rely on facts
+documented only in `docs/design/` (not in the skill files), so they measure what the RAG stage adds.
 
 Stories can also be raised as GitHub issues in this repository with the `automated-test`
 label and an *Acceptance Criteria* list in the body.
