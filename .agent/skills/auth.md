@@ -14,8 +14,13 @@
 ```java
 @When("I refresh the session")
 public void i_refresh_the_session() {
+    Map<String, Object> body = new HashMap<>();   // Map.of rejects null values
     String refreshToken = context.get("refreshToken");
-    context.setResponse(context.api().post("/auth/refresh", Map.of("refreshToken", refreshToken)));
+    if (refreshToken != null) {
+        body.put("refreshToken", refreshToken);
+    }
+    context.setResponse(context.api().post("/auth/refresh", body));
 }
 ```
+- To send a request without a refresh token, leave it out of the body (the API answers 401).
 - To reuse a new access token: `context.api().setBearerToken(newToken)`.
