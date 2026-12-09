@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation platform('io.cucumber:cucumber-bom:7.20.1')
+
+    testImplementation 'io.cucumber:cucumber-java'
+    testImplementation 'io.cucumber:cucumber-junit-platform-engine'
+    testImplementation 'io.cucumber:cucumber-picocontainer'
+    testImplementation 'org.junit.platform:junit-platform-suite'
+    testImplementation 'io.rest-assured:rest-assured:5.5.0'
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.18.2'
+    testImplementation 'org.assertj:assertj-core:3.26.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+
+    // ./gradlew test -Dtags="@negative"   |   ./gradlew test -DbaseUrl=https://dummyjson.com
+    ['tags': 'cucumber.filter.tags', 'baseUrl': 'baseUrl'].each { key, prop ->
+        def value = System.getProperty(key)
+        if (value) {
+            systemProperty prop, value
+        }
+    }
+    systemProperty 'cucumber.junit-platform.naming-strategy', 'long'
+
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'full'
+    }
+    outputs.upToDateWhen { false }
+}

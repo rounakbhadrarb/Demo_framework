@@ -1,0 +1,88 @@
+{
+  "stories": [
+    {
+      "id": "STORY-100",
+      "title": "Customer can sign in and view their profile",
+      "description": "As a ShopEase customer I want to sign in with my username and password so that I can see my own account details.",
+      "status": "Done",
+      "category": "Automated Test",
+      "priority": "High",
+      "story_points": 3,
+      "acceptance_criteria": [
+        "Valid credentials return an access token and a refresh token",
+        "A wrong password is rejected with status 400",
+        "The profile endpoint returns 401 when no token is supplied"
+      ],
+      "test_coverage": "src/test/resources/features/auth/auth.feature",
+      "comments": []
+    },
+    {
+      "id": "STORY-101",
+      "title": "Shopper can browse products by category",
+      "description": "As a shopper I want to open a product category such as smartphones so that I only see the items that belong to it.",
+      "status": "Ready",
+      "category": "Automated Test",
+      "priority": "High",
+      "story_points": 3,
+      "acceptance_criteria": [
+        "The category list contains the slug smartphones",
+        "Requesting the smartphones category returns 16 products and every product has category smartphones",
+        "Requesting an unknown category returns status 200 with an empty product list"
+      ],
+      "test_coverage": "",
+      "comments": []
+    },
+    {
+      "id": "STORY-102",
+      "title": "Merchandiser can update and delete a product",
+      "description": "As a merchandiser I want to change the price of a product and remove products that are discontinued.",
+      "status": "Ready",
+      "category": "Automated Test",
+      "priority": "Medium",
+      "story_points": 5,
+      "acceptance_criteria": [
+        "Updating the price of product 1 to 12.5 returns status 200 and the new price",
+        "Updating a product that does not exist returns status 404 with message Product with id '99999' not found",
+        "Deleting product 1 returns status 200 with isDeleted true",
+        "Deleting a product that does not exist returns status 404"
+      ],
+      "test_coverage": "",
+      "comments": []
+    },
+    {
+      "id": "STORY-103",
+      "title": "Customer session can be refreshed with a refresh token",
+      "description": "As a signed-in customer I want my session to be renewed with the refresh token so that I am not logged out while shopping.",
+      "status": "Ready",
+      "category": "Automated Test",
+      "priority": "High",
+      "story_points": 3,
+      "acceptance_criteria": [
+        "A valid refresh token returns status 200 with a new access token and refresh token",
+        "The new access token can be used to read the customer profile",
+        "A forged refresh token returns status 403 with message Invalid refresh token",
+        "A refresh request without a token returns status 401 with message Refresh token required"
+      ],
+      "test_coverage": "",
+      "comments": []
+    },
+    {
+      "id": "STORY-104",
+      "title": "Support agent can look up customers in the user directory",
+      "description": "As a support agent I want to find customers by id, by name and by attribute so that I can help them quickly.",
+      "status": "Ready",
+      "category": "Automated Test",
+      "priority": "Medium",
+      "story_points": 5,
+      "acceptance_criteria": [
+        "Requesting user 2 returns Michael Williams",
+        "Requesting user 999999 returns status 404 with message User with id '999999' not found",
+        "Requesting user abc returns status 400 with message Invalid user id 'abc'",
+        "Searching users for emily returns 2 users",
+        "Filtering users by hair.color Brown returns only users with brown hair"
+      ],
+      "test_coverage": "",
+      "comments": []
+    }
+  ]
+}
