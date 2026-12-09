@@ -83,6 +83,115 @@
       ],
       "test_coverage": "",
       "comments": []
+    },
+    {
+      "id": "STORY-105",
+      "title": "Shopper can sort and page through the catalogue",
+      "description": "As a shopper I want to order the product list and choose how much of it I see so that I can find a bargain or the premium item quickly.",
+      "status": "Ready",
+      "category": "Automated Test",
+      "priority": "High",
+      "story_points": 5,
+      "acceptance_criteria": [
+        "Sorting products by price ascending shows product 31 Lemon first with price 0.79",
+        "Sorting products by price descending shows product 170 Durango SXT RWD first",
+        "Sorting with an order of sideways returns status 400 with message Invalid 'order' - should be either 'asc' or 'desc'",
+        "Selecting only title and price returns items that contain just id, title and price",
+        "Asking for limit 0 returns all 194 products and the envelope reports limit 194",
+        "Asking for limit 5 from skip 190 returns only the 4 last products"
+      ],
+      "test_coverage": "",
+      "comments": []
+    },
+    {
+      "id": "STORY-106",
+      "title": "Business buyer sees the commercial details of a product",
+      "description": "As a business buyer I want the product page to tell me stock, ordering and after-sales terms so that I can place a correct bulk order.",
+      "status": "Ready",
+      "category": "Automated Test",
+      "priority": "Medium",
+      "story_points": 3,
+      "acceptance_criteria": [
+        "Product 1 has sku BEA-ESS-ESS-001 and availability In Stock",
+        "Product 1 has a minimum order quantity of 48 and the return policy No return policy",
+        "Product 2 has the warranty 1 year warranty and the shipping promise Ships in 2 weeks",
+        "Product 1 carries 3 reviews and each review has a rating between 1 and 5",
+        "Patching the title of product 1 returns status 200 and keeps id 1"
+      ],
+      "test_coverage": "",
+      "comments": []
+    },
+    {
+      "id": "STORY-107",
+      "title": "Shopper can start a new cart",
+      "description": "As a shopper I want my first item to create a cart, and later changes to update it, so that checkout shows the right totals.",
+      "status": "Ready",
+      "category": "Automated Test",
+      "priority": "High",
+      "story_points": 5,
+      "acceptance_criteria": [
+        "Creating a cart for user 1 with a valid product returns status 201 and the new cart id 209",
+        "Creating a cart with product 1 x2 and the unknown product 99999 returns status 201 with 1 product and quantity 2",
+        "Creating a cart without a user returns status 400 with message User id is required",
+        "Creating a cart with no products returns status 400 with message products can not be empty",
+        "Updating cart 1 with product 1 x1 without merging leaves exactly 1 product in the cart"
+      ],
+      "test_coverage": "",
+      "comments": []
+    },
+    {
+      "id": "STORY-108",
+      "title": "Support agent sees everything linked to a customer",
+      "description": "As a support agent I want to open a customer's carts and to-dos and to filter the directory so that I can answer questions from one screen.",
+      "status": "Ready",
+      "category": "Automated Test",
+      "priority": "Medium",
+      "story_points": 5,
+      "acceptance_criteria": [
+        "Requesting the carts of user 1 returns 1 cart with id 1",
+        "Requesting the todos of user 1 returns 2 todos",
+        "Filtering users by role admin returns 5 users",
+        "Filtering users by address.city Phoenix returns 17 users",
+        "Sorting users by first name ascending shows Aaliyah first"
+      ],
+      "test_coverage": "",
+      "comments": []
+    },
+    {
+      "id": "STORY-109",
+      "title": "Signed-in customer reads protected resources",
+      "description": "As a signed-in customer I want my token to unlock the protected copies of the catalogue and my account so that private data is never served anonymously.",
+      "status": "Ready",
+      "category": "Automated Test",
+      "priority": "High",
+      "story_points": 3,
+      "acceptance_criteria": [
+        "With a token from login, requesting the protected product 1 returns Essence Mascara Lash Princess",
+        "Requesting the protected cart 1 without a token returns status 401 with message Access Token is required",
+        "Requesting a protected resource with a malformed token returns status 401 with message Invalid/Expired Token!",
+        "The current-user call for emilys returns user id 1 with role admin",
+        "Logging in with an unknown username returns status 400 with message Invalid credentials"
+      ],
+      "test_coverage": "",
+      "comments": []
+    },
+    {
+      "id": "STORY-110",
+      "title": "Back-office staff manage customer accounts",
+      "description": "As a back-office user I want to register, correct and close customer accounts so that the directory stays accurate.",
+      "status": "Ready",
+      "category": "Automated Test",
+      "priority": "Medium",
+      "story_points": 3,
+      "acceptance_criteria": [
+        "Registering a user with a first name returns status 201 and the new id 209",
+        "Changing the last name of user 2 to Owais returns Michael Owais",
+        "Closing user 1 returns status 200 with isDeleted true",
+        "Closing user abc returns status 400 with message Invalid user id 'abc'",
+        "Correcting user 999999 returns status 404 with message User with id '999999' not found"
+      ],
+      "test_coverage": "",
+      "comments": []
     }
   ]
 }
